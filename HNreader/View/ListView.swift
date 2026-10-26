@@ -27,9 +27,6 @@ struct ListView: View {
         .onAppear {
             viewModel.fetchNewsItems()
         }
-        .onDisappear {
-            viewModel.cancelAllOperations()
-        }
     }
 }
 

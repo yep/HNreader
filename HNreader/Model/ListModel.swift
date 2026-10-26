@@ -6,9 +6,9 @@
 import Foundation
 
 @Observable class ListModel: BaseModel {
-    let feedType: FeedType
     var newsItemIDs: [Int] = []
-        
+    private let feedType: FeedType
+
     init(feedType: FeedType) {
         self.feedType = feedType
     }
@@ -18,18 +18,11 @@ import Foundation
             return
         }
         
-        cancelAllOperations()
         newsItemIDs = []
         fetch(url: URL(string: "https://hacker-news.firebaseio.com/v0/\(feedType.rawValue)stories.json"), cachePolicy: .reloadRevalidatingCacheData, completion: { data in
-            if let newsItemIDs = try? Self.jsonDecoder.decode([Int].self, from: data) {
-                for newsItemID in newsItemIDs {
-                    self.newsItemIDs.append(newsItemID)
-                }
+            if let newsItemIDs = try? JSONDecoder().decode([Int].self, from: data) {
+                self.newsItemIDs = newsItemIDs
             }
         })
-    }
-    
-    func cancelAllOperations() {
-        Self.queue.cancelAllOperations()
     }
 }

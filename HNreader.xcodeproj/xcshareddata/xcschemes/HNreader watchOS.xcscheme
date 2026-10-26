@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1630"
+   LastUpgradeVersion = "2700"
    version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
@@ -84,7 +84,6 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "01CAE7572DB641F3005B504D"
             BuildableName = "HNreader watchOS.app"
-            BlueprintName = "HNreader watchOS"
             ReferencedContainer = "container:HNreader.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -101,7 +100,6 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "01CAE7572DB641F3005B504D"
             BuildableName = "HNreader watchOS.app"
-            BlueprintName = "HNreader watchOS"
             ReferencedContainer = "container:HNreader.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

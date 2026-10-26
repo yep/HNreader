@@ -21,15 +21,14 @@ struct NewsItem: Identifiable {
     
     var commentInfoString: String {
         var result = "\(relativeTime) • \(by)"
-        if kids.count == 1 {
-            result += " • 1 child"
-        } else if kids.count > 1 {
-            result += " • \(kids.count) children"
+        if kids.count > 0 {
+            result += " • \(kids.count) comment"
+            if kids.count != 1 {
+                result += "s"
+            }            
         }
         return result
     }
-    
-    private static let dateFormatter = RelativeDateTimeFormatter()
     
     init(id: Int) {
         self.id      = id
@@ -69,7 +68,7 @@ extension NewsItem: Codable {
 
         let url      = try container.decodeIfPresent(String.self, forKey: .url) ?? ""
         self.url     = URL(string: url)
-        relativeTime = Self.dateFormatter.string(for: self.time) ?? ""
+        relativeTime = RelativeDateTimeFormatter().string(for: self.time) ?? ""
         commentUrl   = URL(string: "https://news.ycombinator.com/item?id=\(id)")
     }
 }

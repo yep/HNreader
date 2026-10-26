@@ -7,12 +7,20 @@ import SwiftUI
 
 struct ListItemView: View {
     @State var viewModel = NewsItemModel()
-    @State var id: Int
+    @State var id: Int {
+        didSet {
+            viewModel.fetch(id: id)
+        }
+    }
     
     var body: some View {
         VStack {
-            if let error = viewModel.error {
-                Text(error)
+            if viewModel.error != nil {
+                Button {
+                    viewModel.retry(id: id)
+                } label: {
+                    Label("Refresh", systemImage: "arrow.clockwise")
+                }
             } else {
                 HStack {
                     Text(viewModel.newsItem?.title ?? "")
@@ -22,10 +30,17 @@ struct ListItemView: View {
                     Text(viewModel.newsItem?.commentInfoString ?? "")
                         .font(.subheadline)
                         .foregroundStyle(.gray)
+                        #if os(watchOS)
+                        .lineLimit(2)
+                        #else
+                        .lineLimit(1)
+                        #endif
+                        .truncationMode(.tail)
                     Spacer()
                 }
             }
         }
+        .frame(minHeight: viewModel.newsItem == nil ? 100 : 0)
         .onAppear {
              viewModel.fetch(id: id)
         }
@@ -35,5 +50,3 @@ struct ListItemView: View {
 #Preview {
     ListItemView(id: 1).frame(width: 300, height: 500)
 }
-
-
