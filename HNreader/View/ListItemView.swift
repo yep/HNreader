@@ -27,15 +27,7 @@ struct ListItemView: View {
                     Spacer()
                 }
                 HStack {
-                    Text(viewModel.newsItem?.commentInfoString ?? "")
-                        .font(.subheadline)
-                        .foregroundStyle(.gray)
-                        #if os(watchOS)
-                        .lineLimit(2)
-                        #else
-                        .lineLimit(1)
-                        #endif
-                        .truncationMode(.tail)
+                    CommentInfoTextView(text: viewModel.newsItem?.commentInfoString)
                     Spacer()
                 }
             }

@@ -20,13 +20,14 @@ struct NewsItem: Identifiable {
     let commentUrl:   URL?
     
     var commentInfoString: String {
-        var result = "\(relativeTime) • \(by)"
+        var result = "\(relativeTime)"
         if kids.count > 0 {
             result += " • \(kids.count) comment"
             if kids.count != 1 {
                 result += "s"
             }            
         }
+        result +=  "• \(by)"
         return result
     }
     

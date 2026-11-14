@@ -10,10 +10,7 @@ struct AuthorView: View {
     
     var body: some View {
         HStack {
-            Text(viewModel.newsItem?.commentInfoString ?? "")
-                .lineLimit(0)
-                .font(.footnote)
-                .foregroundStyle(.gray)
+            CommentInfoTextView(text: viewModel.newsItem?.commentInfoString)
             Spacer()
         }
         .padding(.bottom, 5)

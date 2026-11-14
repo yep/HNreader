@@ -113,6 +113,7 @@
 				Resources/HNreader.icon,
 				View/AuthorView.swift,
 				View/CommentContainerView.swift,
+				View/CommentInfoTextView.swift,
 				View/CommentHeaderView.swift,
 				View/CommentView.swift,
 				View/LeftAlignedText.swift,

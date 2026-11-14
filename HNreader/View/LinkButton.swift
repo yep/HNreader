@@ -4,7 +4,9 @@
 //
 
 import SwiftUI
+#if os(watchOS)
 import AuthenticationServices
+#endif
 
 struct LinkButton: View {
     @State var url: URL
