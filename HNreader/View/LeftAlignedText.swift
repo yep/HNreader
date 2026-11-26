@@ -8,7 +8,7 @@ import SwiftUI
 struct LeftAlignedText: View {
     private let text: AttributedString
     
-    init(_ text: String) {
+    init(_ text: String, outgoingLinks: [String: URL]? = [:]) {
         var attributedText = AttributedString(text)
         let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue)
         let matches = detector?.matches(in: text, range: NSRange(text.startIndex..., in: text)) ?? []
@@ -22,7 +22,8 @@ struct LeftAlignedText: View {
                 continue
             }
 
-            attributedText[lowerBound..<upperBound].link = url
+            let destination = outgoingLinks?[url.absoluteString] ?? url
+            attributedText[lowerBound..<upperBound].link = destination
         }
 
         self.text = attributedText

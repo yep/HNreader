@@ -34,7 +34,7 @@ struct CommentHeaderView: View {
                 }
                 
                 if let text = viewModel.newsItem?.text {
-                    LeftAlignedText(text)
+                    LeftAlignedText(text, outgoingLinks: viewModel.newsItem?.outgoingLinks)
                 }
                 
                 AuthorView(viewModel: viewModel)
@@ -43,5 +43,3 @@ struct CommentHeaderView: View {
         }
     }
 }
-
-

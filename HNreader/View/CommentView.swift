@@ -17,7 +17,7 @@ struct CommentView: View {
             } else if let commentText = viewModel.newsItem?.text,
                commentText != ""
             {
-                LeftAlignedText(commentText)
+                LeftAlignedText(commentText, outgoingLinks: viewModel.newsItem?.outgoingLinks)
                 .padding(.top)
                 
                 AuthorView(viewModel: viewModel)
@@ -47,5 +47,3 @@ struct CommentView: View {
     CommentView(id: 43760801)
         .frame(width: 300, height: 500)
 }
-
-
