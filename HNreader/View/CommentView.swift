@@ -6,7 +6,7 @@
 import SwiftUI
 
 struct CommentView: View {
-    var viewModel = NewsItemModel()
+    @State var viewModel = NewsItemModel()
     @State var id: Int
     @State var expanded = false
     
