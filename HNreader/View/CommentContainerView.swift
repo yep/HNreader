@@ -33,6 +33,9 @@ struct CommentContainerView: View {
             }
             .padding()
         }
+        .refreshable {
+            viewModel.retry(id: id)
+        }
         .onAppear {
              viewModel.fetch(id: id)
         }

@@ -23,6 +23,9 @@ struct ListView: View {
                     }
                 }
             }
+            .refreshable {
+                viewModel.fetchNewsItems(forceReload: true)
+            }
         }
         .onAppear {
             viewModel.fetchNewsItems()
@@ -34,4 +37,3 @@ struct ListView: View {
     ListView(viewModel: ListModel(feedType: .top))
     .frame(width: 300, height: 500)
 }
-
